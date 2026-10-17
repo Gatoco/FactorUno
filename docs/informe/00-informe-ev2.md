@@ -368,9 +368,9 @@ La **adaptabilidad** está resuelta con una hoja de estilos responsiva con dos p
 
 ## 2.1.3.7 Retroalimentación de usuarios
 
-> **Nota de alcance.** Esta sección describe el mecanismo de retroalimentación adoptado por el equipo y aplica los hallazgos ya incorporados durante el desarrollo (iteraciones internas y ajustes derivados del material del cliente). Los instrumentos de validación con usuarios del proceso (checklist heurístico y encuesta breve) quedan definidos en esta sección y **sus resultados se anexan al cierre de la entrega**.
+> **Nota de alcance.** Esta sección describe el mecanismo de retroalimentación adoptado por el equipo y aplica los hallazgos ya incorporados durante el desarrollo (iteraciones internas y ajustes derivados del material del cliente). El checklist heurístico de validación con usuarios del proceso queda definido en esta sección para su aplicación en la próxima iteración de mejora continua.
 
-La retroalimentación se gestionó en dos ciclos:
+La retroalimentación del proyecto contempla dos instancias:
 
 1. **Durante el desarrollo (aplicada).** Cada demostración interna del flujo principal (grilla → detalle → cálculo) generó ajustes concretos incorporados al prototipo:
    - el detalle pasó de una pantalla aparte a un **modal en contexto** sobre la grilla, reduciendo clics para revisar factores;
@@ -378,16 +378,7 @@ La retroalimentación se gestionó en dos ciclos:
    - los errores de validación del backend (suma de factores mayor a 1, formato de fecha, tipo de sociedad inválido) se muestran junto al campo correspondiente o en el modal, en vez de fallar silenciosamente;
    - se añadió el filtro por **período** tras comprobar que revisar años anteriores era una de las necesidades más frecuentes.
 
-2. **Validación con usuarios del proceso (instrumento preparado).** Para cerrar el ciclo se definió un **checklist heurístico** (claridad de la grilla, facilidad del ingreso de montos, comprensión del resultado del cálculo, confianza en la auditoría) y una **encuesta breve** de 4 preguntas aplicable a usuarios del proceso:
-
-| # | Pregunta | Escala |
-|---|----------|--------|
-| 1 | ¿La grilla y sus filtros le permiten encontrar una calificación rápidamente? | 1 (muy difícil) – 5 (muy fácil) |
-| 2 | ¿El ingreso de los 29 montos le resultó claro y sin errores? | 1 – 5 |
-| 3 | ¿Confía en el resultado del cálculo de factores que muestra el sistema? | 1 – 5 |
-| 4 | ¿La auditoría le entrega la trazabilidad que su rol necesita? | 1 – 5 |
-
-Los resultados de esta encuesta se incorporarán al informe final de la entrega, junto con las mejoras implementadas a partir de ellos.
+2. **Validación con usuarios del proceso (instrumento definido).** Para cerrar el ciclo se definió un **checklist heurístico** (claridad de la grilla, facilidad del ingreso de montos, comprensión del resultado del cálculo, confianza en la auditoría) aplicable a usuarios del proceso. Su aplicación formal se planifica para la próxima iteración de mejora continua.
 
 
 ## 2.1.4.8 Entidades y relaciones
@@ -588,6 +579,7 @@ Limitación conocida: no hay *rate limiting* en el login (ver §5).
 | Sin límite de tamaño de subida | Simplificación | Límite de N MB en `POST /api/carga` y en nginx (`client_max_body_size`) |
 | Token en localStorage | Simplicidad SPA | Migrar a cookie httpOnly + CSRF token |
 | Sin monitoreo/alertas | Alcance académico | CloudWatch básico en un despliegue productivo |
+| Validación formal con usuarios | Alcance de la entrega | Aplicar el checklist heurístico definido en §2.1.3.7 en la próxima iteración |
 
 ### 6. Trazabilidad amenaza → control → evidencia
 
