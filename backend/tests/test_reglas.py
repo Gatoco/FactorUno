@@ -209,9 +209,10 @@ class TestMapearFilaCsv:
         fila = reglas.mapear_fila_csv(self._row(fecha_pago="2023-01-02"))
         assert fila["fecha_pago"] == "2023-01-02"
 
-    def test_montos_cover_columns_8_to_19_as_floats(self):
+    def test_montos_cover_columns_8_to_37_as_floats(self):
+        # The UI offers a monto input for every column 8..37, so all must be mapped.
         fila = reglas.mapear_fila_csv(self._row())
-        assert set(fila["montos"]) == set(COLUMNAS_MONTOS)
+        assert set(fila["montos"]) == set(COLUMNAS_FACTORES)
         assert fila["montos"][8] == 1.5
         assert fila["montos"][19] == 2.5
         assert isinstance(fila["montos"][8], float)

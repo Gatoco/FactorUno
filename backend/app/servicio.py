@@ -57,7 +57,7 @@ def _insertar_calificacion(conn, data: dict, fuente: str) -> int:
          fuente),
     )
     rid = cur.lastrowid
-    for c in reglas.COLUMNAS_MONTOS:
+    for c in reglas.COLUMNAS_FACTORES:
         if c in (data.get("montos") or {}):
             conn.execute("INSERT OR REPLACE INTO montos VALUES (?,?,?)",
                          (rid, c, data["montos"][c]))
@@ -174,15 +174,12 @@ def cargar_csv(texto: str, tipo: str = "montos", usuario: str = "corredor") -> d
         for i, fila in enumerate(reader, start=2):
             try:
                 data = reglas.mapear_fila_csv(fila)
+                if tipo == "montos":
+                    data["factores"] = reglas.calcular_factores(data["montos"])
+                reglas.validar_suma_factores(data["factores"])
             except Exception as e:
                 errores.append(f"fila {i}: {e}")
                 continue
-            if tipo == "montos":
-                factores = reglas.calcular_factores(data["montos"])
-                reglas.validar_suma_factores(factores)
-                data["factores"] = factores
-            else:
-                reglas.validar_suma_factores(data["factores"])
             llave = _llave(data)
             if llave in llave_existente:
                 rid = llave_existente[llave]

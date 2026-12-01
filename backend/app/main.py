@@ -1,12 +1,19 @@
 """API REST del Mantenedor de Calificaciones Tributarias (nuam)."""
 import os
+import sqlite3
+from typing import Annotated
 
-from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field, field_validator
 
 from . import auth, aws_ext, servicio
 from .db import init_db
+
+Columna = Annotated[int, Field(ge=8, le=37)]   # columnas validas del HDU y de la BD
+Monto = Annotated[float, Field(ge=0)]
+Factor = Annotated[float, Field(ge=0)]
 
 app = FastAPI(title="Mantenedor de Calificaciones Tributarias", version="0.1.0")
 
@@ -43,21 +50,41 @@ class CalificacionIn(BaseModel):
     valor_historico: float = 0.0
     isfut: bool = False
     origen: str = Field(default="corredor", pattern="^(corredor|entidad)$")
-    montos: dict[int, float] = {}
-    factores: dict[int, float] | None = None
+    montos: dict[Columna, Monto] = {}
+    factores: dict[Columna, Factor] | None = None
+
+    @field_validator("tipo_sociedad")
+    @classmethod
+    def _tipo_en_mayuscula(cls, v):
+        return v.upper() if v else v
 
 
 class CalificacionUpdate(CalificacionIn):
-    ejercicio: int | None = None
-    mercado: str | None = None
-    instrumento: str | None = None
+    # Se repiten las restricciones de CalificacionIn: al sobreescribir un campo se pierden.
+    ejercicio: int | None = Field(default=None, ge=2000, le=2100)
+    mercado: str | None = Field(default=None, min_length=1, max_length=3)
+    instrumento: str | None = Field(default=None, min_length=1, max_length=50)
     fecha_pago: str | None = None
-    secuencia: int | None = None
-    numero_dividendo: int | None = None
-    tipo_sociedad: str | None = None
+    secuencia: int | None = Field(default=None, ge=0)
+    numero_dividendo: int | None = Field(default=None, ge=0)
+    tipo_sociedad: str | None = Field(default=None, pattern="^[AaCc]$")
     valor_historico: float | None = None
     isfut: bool | None = None
-    origen: str | None = None
+    origen: str | None = Field(default=None, pattern="^(corredor|entidad)$")
+
+
+@app.exception_handler(ValueError)
+async def _valor_invalido(_: Request, exc: ValueError):
+    return JSONResponse(status_code=422, content={"detail": str(exc)})
+
+
+@app.exception_handler(sqlite3.IntegrityError)
+async def _integridad(_: Request, exc: sqlite3.IntegrityError):
+    if "UNIQUE" in str(exc):
+        return JSONResponse(status_code=409, content={
+            "detail": "Ya existe una calificación con la misma llave de negocio."})
+    return JSONResponse(status_code=422, content={
+        "detail": "Los datos no cumplen las restricciones de la base de datos."})
 
 
 class LoginIn(BaseModel):

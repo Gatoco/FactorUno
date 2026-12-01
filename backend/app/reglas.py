@@ -29,11 +29,13 @@ def calcular_factores(montos: dict[int, float]) -> dict[int, float]:
 
     Si la suma es 0 -> todos los factores en 0 (no hay division por cero).
     """
-    base = {c: montos.get(c, 0.0) or 0.0 for c in COLUMNAS_MONTOS}
-    total = sum(base.values())
+    if any((v or 0.0) < 0 for v in montos.values()):
+        raise ValueError("Los montos no pueden ser negativos.")
+    total = sum(montos.get(c, 0.0) or 0.0 for c in COLUMNAS_MONTOS)
     if total == 0:
         return {c: 0.0 for c in COLUMNAS_FACTORES}
-    return {c: redondear_8(base.get(c, 0.0) / total) for c in COLUMNAS_FACTORES}
+    # Cada factor 8..37 se divide por la suma de los montos 8..19 (hoja 3.2).
+    return {c: redondear_8((montos.get(c, 0.0) or 0.0) / total) for c in COLUMNAS_FACTORES}
 
 
 def validar_suma_factores(factores: dict[int, float]) -> None:
@@ -71,7 +73,7 @@ def mapear_fila_csv(fila: dict) -> dict:
     """
     fecha = normalizar_fecha(str(fila.get("fecha_pago") or fila.get("fecha", "")))
     montos = {}
-    for c in COLUMNAS_MONTOS:
+    for c in COLUMNAS_FACTORES:
         k = f"monto_{c}"
         montos[c] = float(fila.get(k, 0.0) or 0.0)
     factores = {}
