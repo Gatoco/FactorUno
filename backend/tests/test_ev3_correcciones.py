@@ -114,3 +114,23 @@ def test_cp44_montos_20_a_37_se_guardan_y_generan_factor(client, headers):
     assert r.status_code == 201, r.text
     d = r.json()
     assert d["montos"]["20"] == 25 and d["factores"]["20"] == 0.25
+
+
+# --- cobertura adicional de requisitos del HDU --------------------------------
+
+
+def test_cp45_fuente_distingue_ingreso_manual_y_por_archivo(client, headers):
+    assert _crear(client, headers).json()["fuente"] == "manual"
+    csv = ("ejercicio,mercado,instrumento,fecha,secuencia,numero_dividendo,tipo_sociedad,monto_8\n"
+           "2024,N,DESDE_CSV,2024-01-15,5,0,A,10\n")
+    r = client.post("/api/carga?tipo=montos", headers=headers,
+                    files={"archivo": ("m.csv", csv, "text/csv")})
+    assert r.status_code == 200, r.text
+    filas = {c["instrumento"]: c["fuente"] for c in client.get("/api/calificaciones", headers=headers).json()}
+    assert filas == {"TEST": "manual", "DESDE_CSV": "archivo"}
+
+
+def test_cp46_csv_sin_encabezados_responde_400(client, headers):
+    r = client.post("/api/carga?tipo=montos", headers=headers,
+                    files={"archivo": ("vacio.csv", "", "text/csv")})
+    assert r.status_code == 400

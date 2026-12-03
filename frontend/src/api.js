@@ -24,6 +24,13 @@ function manejar401(res) {
   }
 }
 
+// FastAPI devuelve una lista de {loc, msg} en errores de validacion y un texto en el resto.
+async function mensajeError(res) {
+  const { detail: d } = await res.json().catch(() => ({}))
+  if (Array.isArray(d)) return d.map((e) => `${e.loc.slice(1).join('.')}: ${e.msg}`).join('; ')
+  return d || `Error ${res.status}`
+}
+
 async function request(path, options = {}) {
   const token = getToken()
   const res = await fetch(API + path, {
@@ -36,8 +43,7 @@ async function request(path, options = {}) {
   })
   manejar401(res)
   if (!res.ok) {
-    const body = await res.json().catch(() => ({}))
-    throw new Error(body.detail || `Error ${res.status}`)
+    throw new Error(await mensajeError(res))
   }
   if (res.status === 204) return null
   return res.json()
@@ -73,8 +79,7 @@ export const api = {
     })
     manejar401(res)
     if (!res.ok) {
-      const body = await res.json().catch(() => ({}))
-      throw new Error(body.detail || `Error ${res.status}`)
+      throw new Error(await mensajeError(res))
     }
     return res.json()
   },
