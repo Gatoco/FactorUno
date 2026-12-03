@@ -134,3 +134,11 @@ def test_cp46_csv_sin_encabezados_responde_400(client, headers):
     r = client.post("/api/carga?tipo=montos", headers=headers,
                     files={"archivo": ("vacio.csv", "", "text/csv")})
     assert r.status_code == 400
+
+
+def test_cp47_factores_vacios_con_montos_se_calculan_al_crear(client, headers):
+    # El frontend envia factores={} al crear; debe calcularse igual que si faltara.
+    r = _crear(client, headers, montos={"8": 60, "9": 40}, factores={})
+    assert r.status_code == 201, r.text
+    f = r.json()["factores"]
+    assert (f["8"], f["9"]) == (0.6, 0.4)

@@ -73,7 +73,7 @@ def crear_calificacion(data: dict, fuente: str = "manual",
     """Crear calificacion. Si data trae montos sin factores -> calcula factores."""
     montos = data.get("montos") or {}
     factores = data.get("factores")
-    if factores is None and montos:
+    if not factores and montos:
         factores = reglas.calcular_factores(montos)
         reglas.validar_suma_factores(factores)
     if factores:
@@ -92,7 +92,7 @@ def modificar_calificacion(registro_id: int, data: dict,
                            usuario: str = "corredor") -> dict | None:
     montos = data.get("montos")
     factores = data.get("factores")
-    if factores is None and montos:
+    if not factores and montos:
         factores = reglas.calcular_factores(montos)
         reglas.validar_suma_factores(factores)
     if factores:

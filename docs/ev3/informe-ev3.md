@@ -125,7 +125,7 @@ npm run dev
 
 | Resultado | Valor |
 |---|---|
-| Pruebas | **117 ejecutadas, 117 exitosas, 0 fallidas** (99 de la EV2 + 18 de la EV3: 16 de regresión y 2 de cobertura de requisitos) |
+| Pruebas | **118 ejecutadas, 118 exitosas, 0 fallidas** (99 de la EV2 + 19 de la EV3: 17 de regresión y 2 de cobertura de requisitos) |
 | Tiempo | 100 s |
 | Cobertura total de `app/` | **95%** |
 
@@ -149,7 +149,7 @@ npm run dev
 
 ## 8. Comparación de resultados obtenidos y esperados
 
-Al escribir las pruebas contra el código de la EV2 se encontraron **7 discrepancias**. Todas se reprodujeron, se corrigieron en la raíz y quedaron cubiertas por una prueba que falla con el código anterior (verificado: **las 16 pruebas de regresión fallaban antes y pasan ahora**). Las dos pruebas restantes de la EV3 (CP-45 y CP-46) cubren requisitos que ya funcionaban y solo faltaba probar.
+Al escribir las pruebas contra el código de la EV2 se encontraron **8 discrepancias**. Todas se reprodujeron, se corrigieron en la raíz y quedaron cubiertas por una prueba que falla con el código anterior (verificado: **las 17 pruebas de regresión fallaban antes y pasan ahora**). Las dos pruebas restantes de la EV3 (CP-45 y CP-46) cubren requisitos que ya funcionaban y solo faltaba probar.
 
 | Caso | Esperado | Obtenido antes | Causa raíz | Corrección |
 |---|---|---|---|---|
@@ -160,6 +160,7 @@ Al escribir las pruebas contra el código de la EV2 se encontraron **7 discrepan
 | CP-39 | 409 por llave duplicada | HTTP 500 | `IntegrityError` sin manejador | Manejador que distingue UNIQUE (409) de otras restricciones (422) |
 | CP-40 | `tipo_sociedad` en minúscula se normaliza | HTTP 500 | El esquema aceptaba `a`, pero la base solo permite `A` o `C` | Normalización a mayúscula en el esquema |
 | CP-41/42 | `PUT` conserva las restricciones de la creación | HTTP 500 o dato inválido guardado | Al redefinir los campos en `CalificacionUpdate` se perdían sus restricciones | Restricciones repetidas en el modelo de actualización |
+| CP-47 | Al ingresar montos desde la pantalla, los factores se calculan | Los factores quedaban en 0 hasta pulsar «Calcular factores» (detectado en la prueba de interfaz) | La pantalla envía `factores: {}` y el servicio solo calculaba cuando el valor era `None` | Se calcula cuando los factores vienen vacíos |
 
 **Dos decisiones de diseño que se respetaron:**
 - La única regla de suma del HDU rige las columnas 8 a 19. Se probó una regla adicional («cada factor menor o igual a 1») y se **retiró**, porque contradecía una prueba existente de la EV2 y no es un requisito del HDU.
@@ -167,7 +168,7 @@ Al escribir las pruebas contra el código de la EV2 se encontraron **7 discrepan
 
 ## 9. Validación de resultados y recomendaciones
 
-**Validación:** los resultados se consideran válidos porque (a) las 117 pruebas pasan, (b) las 16 pruebas de regresión fallan sin la corrección, y (c) la prueba de humo contra la API en ejecución coincide con lo esperado.
+**Validación:** los resultados se consideran válidos porque (a) las 118 pruebas pasan, (b) las 17 pruebas de regresión fallan sin la corrección, y (c) la prueba de humo contra la API en ejecución coincide con lo esperado.
 
 | N.º | Recomendación | Motivo | Esfuerzo |
 |---|---|---|---|
