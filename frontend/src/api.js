@@ -1,4 +1,7 @@
-const API = '/api'
+// La base de la API sale de la base publica del build: '/api' cuando la SPA se sirve
+// en la raiz y '/demo/api' cuando se compila con --base=/demo/ (demo publica).
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '')
+const API = `${BASE}/api`
 
 const TOKEN_KEY = 'factoruno_token'
 const USER_KEY = 'factoruno_usuario'

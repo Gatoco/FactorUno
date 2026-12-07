@@ -1,0 +1,36 @@
+# Demo publica de FactorUno servida en https://factoruno.t420.dev/demo/.
+# Uso:  FACTORUNO_SECRET=... FACTORUNO_*_PASSWORD=... \
+#         docker compose -f docker-compose.demo.yml up -d --build
+# No hay archivo de secretos en el repositorio: se pasan por entorno en cada despliegue.
+# Ver docs/demo-t420.md.
+services:
+  demo-backend:
+    build: ./backend
+    container_name: factoruno-demo-backend
+    environment:
+      FACTORUNO_SECRET: "${FACTORUNO_SECRET:?falta FACTORUNO_SECRET, pasala por entorno (ver docs/demo-t420.md)}"
+      FACTORUNO_SEED_DEMO: "1"
+      FACTORUNO_ADMIN_PASSWORD: "${FACTORUNO_ADMIN_PASSWORD:?falta FACTORUNO_ADMIN_PASSWORD, pasala por entorno}"
+      FACTORUNO_ANALISTA_PASSWORD: "${FACTORUNO_ANALISTA_PASSWORD:?falta FACTORUNO_ANALISTA_PASSWORD, pasala por entorno}"
+      FACTORUNO_CONSULTA_PASSWORD: "${FACTORUNO_CONSULTA_PASSWORD:?falta FACTORUNO_CONSULTA_PASSWORD, pasala por entorno}"
+      FACTORUNO_TOKEN_HORAS: ${FACTORUNO_TOKEN_HORAS:-8}
+      # Sin AWS: la demo no escribe en DynamoDB ni en S3.
+      FACTORUNO_DYNAMO_TABLA: ""
+      FACTORUNO_S3_BUCKET: ""
+    volumes:
+      - demo_db:/app/data
+    restart: unless-stopped
+
+  demo-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.demo
+    container_name: factoruno-demo-web
+    ports:
+      - "127.0.0.1:8105:80"
+    depends_on:
+      - demo-backend
+    restart: unless-stopped
+
+volumes:
+  demo_db:

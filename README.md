@@ -96,6 +96,13 @@ npm install
 npm run dev
 ```
 
+## Demo pública
+
+La app está desplegada y abierta en [factoruno.t420.dev/demo](https://factoruno.t420.dev/demo/)
+(usuario `analista` / `demo-analista` para escribir, `consulta` / `demo-consulta` para
+solo lectura). Cómo está armada, cómo se reconstruye y cómo se siembra su base:
+[docs/demo-t420.md](docs/demo-t420.md).
+
 ## Estructura
 
 ```text
