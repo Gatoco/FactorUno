@@ -23,6 +23,13 @@ export default function Login({ onLogin }) {
   return (
     <div className="login">
       <aside className="login-marca">
+        <svg className="login-marca-arte" viewBox="0 0 760 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="rgba(255,255,255,.9)" strokeWidth="1.25">
+            <path d="M-40 250 C 200 120, 520 400, 800 210" />
+            <path d="M-40 470 C 220 350, 540 640, 800 430" />
+            <path d="M-40 700 C 180 590, 560 860, 800 640" />
+          </g>
+        </svg>
         <p className="marca">FactorUno</p>
         <div>
           <h1>Calificaciones tributarias</h1>

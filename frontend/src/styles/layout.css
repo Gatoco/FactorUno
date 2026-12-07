@@ -38,14 +38,22 @@
 
 /* ---------- Login ---------- */
 .login { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); min-height: 100vh; }
+/* Tarjeta-título naranja al estilo nuam: fondo plano, texto blanco, serif en mayúsculas y líneas curvas. */
 .login-marca {
+  position: relative; overflow: hidden;
   display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 48px;
-  background: var(--lateral); color: var(--lateral-texto);
+  background: var(--nuam-placa); color: #fff;
 }
+.login-marca > * { position: relative; z-index: 1; }
+.login-marca-arte { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; opacity: .55; }
 .login-marca .marca { font-size: 20px; }
-.login-marca h1 { color: #fff; font-size: 32px; line-height: 1.15; margin-bottom: 16px; max-width: 14ch; }
-.login-marca p { max-width: 44ch; font-size: 16px; line-height: 1.5; }
-.login-marca .login-pie { font-size: 12px; }
+.login-marca .marca::before { background: #fff; }
+.login-marca h1 {
+  color: #fff; font-size: 34px; line-height: 1.1; margin-bottom: 16px; max-width: 14ch;
+  font-family: Georgia, "Times New Roman", serif; font-weight: 400; text-transform: uppercase; letter-spacing: .01em;
+}
+.login-marca p { max-width: 44ch; font-size: 16px; line-height: 1.5; color: #fff; }
+.login-marca .login-pie { font-size: 12px; color: #fff; }
 .login-form-wrap { display: flex; align-items: center; justify-content: center; padding: 32px; }
 .login-form { display: flex; flex-direction: column; gap: 16px; width: min(360px, 100%); }
 .login-form h2 { font-size: 20px; margin-bottom: 8px; }

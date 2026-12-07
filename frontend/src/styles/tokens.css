@@ -12,11 +12,16 @@
   --nuam: #fd441e;          /* marca: franjas, foco, selección */
   --nuam-texto: #c42b0d;    /* variante para texto sobre claro, 5,6:1 */
   --nuam-suave: rgba(253, 68, 30, .14);
+  --nuam-placa: #d2330a;    /* panel naranja que carga texto blanco, 5,0:1 */
+
+  --nuam-teal: #129b94;          /* rellenos, barras y decoración */
+  --nuam-teal-texto: #0b7a74;    /* texto teal sobre claro, 5,2:1 */
+  --nuam-teal-suave: rgba(18,155,148,.12);
 
   --lateral: #14171f;
   --lateral-texto: rgba(255, 255, 255, .72);
 
-  --ok: #1e6b3a;     --ok-bg: #e8f3ec;
+  --ok: var(--nuam-teal-texto); --ok-bg: var(--nuam-teal-suave);
   --peligro: #a4161a; --peligro-bg: #fbeaea;
   --aviso-c: #8a5a00; --aviso-bg: #faf0d9;
 

@@ -126,7 +126,8 @@
 .medidor { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border: 1px solid var(--linea); border-radius: var(--r-tarjeta); background: var(--superficie-2); }
 .medidor-texto { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-size: 14px; font-variant-numeric: tabular-nums; }
 .medidor-pista { height: 8px; border-radius: 4px; background: rgba(20, 23, 31, .08); overflow: hidden; }
-.medidor-barra { height: 100%; border-radius: 4px; background: var(--tinta); transition: width .3s ease; }
+.medidor-barra { height: 100%; border-radius: 4px; background: var(--nuam-teal); transition: width .3s ease; }
+.medidor-texto .medidor-ok { color: var(--nuam-teal-texto); }
 .medidor.mal { background: var(--peligro-bg); border-color: rgba(164, 22, 26, .3); }
 .medidor.mal .medidor-barra { background: var(--peligro); }
 
