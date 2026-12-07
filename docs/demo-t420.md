@@ -61,10 +61,25 @@ curl -s -X POST "$B/demo/api/carga?tipo=montos" -H "Authorization: Bearer $T" \
 ## Verificar
 
 ```bash
+bash demo/verify-demo.sh                          # contra el público
+bash demo/verify-demo.sh http://127.0.0.1:8105/demo   # contra el contenedor
+```
+
+Recorre lo que declara este documento: SPA y assets bajo `/demo/`, 401 sin token, los
+dos logins publicados, 3 registros sembrados, escritura prohibida para `consulta`,
+escritura y borrado permitidos para `analista` (deja la base como estaba), cabeceras
+CSP, backend sin puerto publicado, y que la presentación apunte a `/demo/` sin la IP
+muerta del lab AWS. El contrato de la base de la API tiene su propio chequeo:
+
+```bash
+node frontend/scripts/check-api-base.mjs   # /api en el build normal, /demo/api con --base=/demo/
+```
+
+Comprobaciones sueltas:
+
+```bash
 sudo docker ps --filter name=factoruno-demo --format '{{.Names}}\t{{.Status}}\t{{.Ports}}'
 curl -s -o /dev/null -w '%{http_code}\n' https://factoruno.t420.dev/demo/
-curl -s -X POST https://factoruno.t420.dev/demo/api/auth/login \
-  -H 'Content-Type: application/json' -d '{"usuario":"consulta","password":"demo-consulta"}'
 ```
 
 El `/` del contenedor responde 404 a propósito: solo se publica `/demo/`.
