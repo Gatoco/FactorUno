@@ -35,7 +35,7 @@ la nueva ruta.
 | T6 | S5 | inline | hecho | `Cierre.astro` y `Producto.astro` → `factoruno.t420.dev/demo`; 0 apariciones de `100.57.30.193` publicadas |
 | T7 | S2,S3 | inline | hecho | `docs/demo-t420.md` + sección «Demo pública» en `README.md` |
 | T8 | S1-S5 | inline | hecho | local y público: `/demo/` 200, login 200, presentación intacta 200 |
-| T9 | S1-S5 | gentle-ai-verify | pendiente | |
+| T9 | S1-S5 | gentle-ai-verify | hecho | veredicto PASS en los 5 grupos (seguridad, contrato de `api.js`, entrega/entorno, honestidad del doc, presentación); dejó las dos sondas de `28a7899` |
 
 T1. `frontend/src/api.js` deriva la base de la API de `import.meta.env.BASE_URL`
 (dev y build por defecto siguen en `/api`; build con `--base=/demo/` usa `/demo/api`).
@@ -90,3 +90,10 @@ L7. Publicación de la presentación sin reconstruir la imagen: `astro build --o
 /tmp/fx-demo` + `docker cp` solo del subárbol `factoruno/` (el resto del árbol de
 `morris-web` sigue sin publicar). La IP muerta también aparecía en el chrome falso de
 `Producto.astro:97`, no solo en el CTA.
+
+L8. Verificación independiente: PASS en los cinco grupos. Quedan como sondas
+repetibles `demo/verify-demo.sh` (recorre el doc contra el servicio real) y
+`frontend/scripts/check-api-base.mjs` (build normal → `/api`, build demo →
+`/demo/api`). El primer intento de `verify-demo.sh` falló por SIGPIPE: con
+`set -o pipefail`, `echo "$P" | grep -q` corta la tubería al encontrar la
+coincidencia; se cambió a here-string.
