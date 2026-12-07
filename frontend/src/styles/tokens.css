@@ -1,37 +1,40 @@
-/* Tokens de diseño. Escala de 4px; una rampa neutra; el naranja de nuam (#FD441E, logo en nuam.com) es el único acento. */
+/* Design tokens. 4px scale, one warm neutral ramp, nuam orange (#FD441E) as the only accent, teal reserved for "ok" state. */
 :root {
-  --bg: #f5f5f3;
+  --bg: #f3f2ee;
   --superficie: #ffffff;
-  --superficie-2: #fafaf8;
-  --tinta: #14171f;
-  --tinta-2: #4b5260;
-  --tinta-3: #646b79;
-  --linea: rgba(20, 23, 31, .10);
-  --linea-fuerte: rgba(20, 23, 31, .20);
+  --superficie-2: #faf9f6;
+  --superficie-3: #f1efe9;
+  --tinta: #15171e;
+  --tinta-2: #444a58;
+  --tinta-3: #5d6472;
+  --linea: rgba(21, 23, 30, .09);
+  --linea-fuerte: rgba(21, 23, 30, .18);
 
-  --nuam: #fd441e;          /* marca: franjas, foco, selección */
-  --nuam-texto: #c42b0d;    /* variante para texto sobre claro, 5,6:1 */
-  --nuam-suave: rgba(253, 68, 30, .14);
-  --nuam-placa: #d2330a;    /* panel naranja que carga texto blanco, 5,0:1 */
+  --nuam: #fd441e;          /* brand: stripes, focus, selection */
+  --nuam-texto: #c42b0d;    /* text on light, 5.6:1 */
+  --nuam-suave: rgba(253, 68, 30, .12);
+  --nuam-tinte: #fff4f0;    /* hover tint on rows */
+  --nuam-placa: #d2330a;    /* orange panel carrying white text, 5.0:1 */
 
-  --nuam-teal: #129b94;          /* rellenos, barras y decoración */
-  --nuam-teal-texto: #0b7a74;    /* texto teal sobre claro, 5,2:1 */
-  --nuam-teal-suave: rgba(18,155,148,.12);
+  --nuam-teal: #129b94;
+  --nuam-teal-texto: #0b7a74;
+  --nuam-teal-suave: rgba(18, 155, 148, .12);
 
-  --lateral: #14171f;
-  --lateral-texto: rgba(255, 255, 255, .72);
+  --lateral: #12141b;
+  --lateral-texto: rgba(255, 255, 255, .74);
 
   --ok: var(--nuam-teal-texto); --ok-bg: var(--nuam-teal-suave);
   --peligro: #a4161a; --peligro-bg: #fbeaea;
-  --aviso-c: #8a5a00; --aviso-bg: #faf0d9;
+  --aviso-c: #7a4f00; --aviso-bg: #faf0d9;
 
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
 
   --r-control: 8px;
   --r-tarjeta: 12px;
-  --r-panel: 16px;
-  --sombra-1: 0 1px 2px rgba(20, 23, 31, .06);
-  --sombra-2: 0 16px 40px rgba(20, 23, 31, .20);
+  --r-panel: 18px;
+  --sombra-1: 0 1px 2px rgba(21, 23, 30, .05), 0 1px 1px rgba(21, 23, 30, .03);
+  --sombra-2: 0 24px 60px -12px rgba(21, 23, 30, .32), 0 2px 6px rgba(21, 23, 30, .08);
+  --anillo: 0 0 0 3px var(--nuam-suave);
   --trans: .15s ease;
 }
